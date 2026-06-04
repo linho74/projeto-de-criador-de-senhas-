@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Gerador de senhas.">
+  <title>Projeto senhas</title>
+  
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+  <div class="theme-toggle-container">
+    <button class="theme-btn" id="themeToggle" aria-label="Alternar tema claro/escuro">
+      <i data-lucide="moon"></i>
+    </button>
+  </div>
+  <div class="app-container">
+    
+    <header class="app-header">
+      <div class="brand-wrapper">
+        <i data-lucide="shield-alert" class="logo-icon"></i>
+        <h1 class="app-title">Projeto senhas</h1>
+      </div>
+      <p class="app-subtitle">Gerador de senhas automáticas</p>
+    </header>
+    
+    <main class="glass-card">
+      
+      
+      <section class="output-container" id="outputWrapper" aria-live="polite">
+        <div id="passwordOutput" class="password-display placeholder">Sua senha aparecerá aqui</div>
+        
+        <div class="output-actions">
+          <button class="icon-btn" id="regenerateBtn" aria-label="Gerar nova senha com mesmas configurações">
+            <i data-lucide="refresh-cw"></i>
+          </button>
+          <button class="icon-btn" id="copyBtn" aria-label="Copiar senha gerada para área de transferência">
+            <i data-lucide="copy"></i>
+          </button>
+        </div>
+        
+        
+        <div class="tooltip" id="copyTooltip" role="status">Copiado!</div>
+      </section>
+      
+      <section class="control-group">
+        <div class="control-label">
+          <label for="lengthSlider">Comprimento da Senha</label>
+          <span class="length-val" id="lengthDisplay">16</span>
+        </div>
+        <div class="slider-container">
+          <input type="range" id="lengthSlider" class="slider" min="6" max="64" value="16" aria-valuemin="6" aria-valuemax="64" aria-valuenow="16">
+        </div>
+      </section>
+     
+      <section class="options-grid">
+        
+        
+        <div class="option-row" onclick="document.getElementById('includeUpper').click()">
+          <div class="option-info">
+            <span class="option-title">Maiúsculas</span>
+            <span class="option-desc">ABC...XYZ</span>
+          </div>
+          <label class="switch" onclick="event.stopPropagation()">
+            <input type="checkbox" id="includeUpper" checked>
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+        
+        <div class="option-row" onclick="document.getElementById('includeLower').click()">
+          <div class="option-info">
+            <span class="option-title">Minúsculas</span>
+            <span class="option-desc">abc...xyz</span>
+          </div>
+          <label class="switch" onclick="event.stopPropagation()">
+            <input type="checkbox" id="includeLower" checked>
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+       
+        <div class="option-row" onclick="document.getElementById('includeNumbers').click()">
+          <div class="option-info">
+            <span class="option-title">Números</span>
+            <span class="option-desc">012...789</span>
+          </div>
+          <label class="switch" onclick="event.stopPropagation()">
+            <input type="checkbox" id="includeNumbers" checked>
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+        
+        <div class="option-row" onclick="document.getElementById('includeSymbols').click()">
+          <div class="option-info">
+            <span class="option-title">Símbolos Especial</span>
+            <span class="option-desc">!@#$...&*()</span>
+          </div>
+          <label class="switch" onclick="event.stopPropagation()">
+            <input type="checkbox" id="includeSymbols" checked>
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+       
+        <div class="option-row" onclick="document.getElementById('excludeSimilar').click()" style="grid-column: 1 / -1;">
+          <div class="option-info">
+            <span class="option-title">Evitar Caracteres Confusos</span>
+            <span class="option-desc">Ignora letras parecidas (i, l, 1, o, 0, O, etc.)</span>
+          </div>
+          <label class="switch" onclick="event.stopPropagation()">
+            <input type="checkbox" id="excludeSimilar">
+            <span class="switch-slider"></span>
+          </label>
+        </div>
+      </section>
+     
+      <section class="strength-section" aria-label="Indicador de força da senha">
+        <span class="strength-label">Força da Senha</span>
+        <div class="strength-indicator">
+          <span class="strength-text" id="strengthText">Média</span>
+          <div class="strength-bars" id="strengthBars">
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+            <div class="bar"></div>
+          </div>
+        </div>
+      </section>
+     
+      <button class="generate-btn" id="generateBtn">
+        <span>GERAR SENHA SEGURA</span>
+        <i data-lucide="key-round"></i>
+      </button>
+     
+      <section class="history-container">
+        <div class="history-header" id="historyHeader" role="button" aria-expanded="false" aria-controls="historyContent">
+          <div class="history-title-wrap">
+            <i data-lucide="history"></i>
+            <span>Histórico Recente</span>
+          </div>
+          <i data-lucide="chevron-down" class="history-arrow" id="historyArrow"></i>
+        </div>
+        
+        <div class="history-content" id="historyContent">
+          <div class="history-header" style="justify-content: flex-end; padding: 0;">
+            <button class="history-clear-btn" id="clearHistoryBtn">Limpar Histórico</button>
+          </div>
+          <ul class="history-list" id="historyList">
+            
+          </ul>
+        </div>
+      </section>
+    </main>
+    
+    <footer class="app-footer">
+      <p>Projeto senhas</p>
+    </footer>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

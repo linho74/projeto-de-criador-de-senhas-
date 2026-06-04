@@ -1,0 +1,53 @@
+
+:root {
+  
+  --font-primary: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  
+  --bg-primary: #0a0b10;
+  --bg-surface: rgba(20, 22, 33, 0.6);
+  --bg-surface-hover: rgba(30, 33, 48, 0.7);
+  --border-color: rgba(255, 255, 255, 0.08);
+  --border-focus: rgba(129, 140, 248, 0.5);
+  --text-primary: #f3f4f6;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+  
+  --accent-purple: #818cf8;       
+  --accent-teal: #2dd4bf;         
+  --accent-pink: #f43f5e;         
+  --accent-gradient: linear-gradient(135deg, #818cf8 0%, #2dd4bf 100%);
+  --accent-gradient-hover: linear-gradient(135deg, #6366f1 0%, #0d9488 100%);
+  
+  --strength-weak: #ef4444;       
+  --strength-medium: #f59e0b;     
+  --strength-strong: #10b981;     
+  --strength-secure: #3b82f6;     
+  
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 8px 32px rgba(0, 0, 0, 0.3);
+  --shadow-glow: 0 0 20px rgba(129, 140, 248, 0.2);
+  
+  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  
+  --backdrop-blur: blur(16px);
+}
+[data-theme="light"] {
+  --bg-primary: #f0f2f5;
+  --bg-surface: rgba(255, 255, 255, 0.7);
+  --bg-surface-hover: rgba(255, 255, 255, 0.85);
+  --border-color: rgba(0, 0, 0, 0.08);
+  --border-focus: rgba(99, 102, 241, 0.5);
+  --text-primary: #1f2937;
+  --text-secondary: #4b5563;
+  --text-muted: #9ca3af;
+  --accent-purple: #6366f1;
+  --accent-teal: #0d9488;
+  --accent-gradient: linear-gradient(135deg, #6366f1 0%, #0d9488 100%);
+  --accent-gradient-hover: linear-gradient(135deg, #4f46e5 0%, #0f766e 100%);
+  --shadow-md: 0 8px 32px rgba(99, 102, 241, 0.08);
+  --shadow-glow: 0 0 20px rgba(99, 102, 241, 0.1);
+}
